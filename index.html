@@ -1,0 +1,96 @@
+<!doctype html>
+<html lang="en" class="bg-black">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>CyberShield | Phishing Detection &amp; Awareness</title>
+<link rel="stylesheet" href="dist/output.css">
+</head>
+<body class="min-h-screen bg-black font-mono text-green-200 antialiased">
+<header class="sticky top-0 z-10 border-b border-neon/30 bg-black/90 backdrop-blur">
+  <div class="mx-auto flex max-w-6xl flex-wrap items-center justify-between gap-2 p-3">
+    <a href="#dashboard" class="glow text-xl font-bold text-neon">&gt;_ CyberShield</a>
+    <nav class="flex flex-wrap gap-1 text-sm">
+      <a class="nav" data-nav="dashboard" href="#dashboard">Dashboard</a>
+      <a class="nav" data-nav="scanner" href="#scanner">URL Scanner</a>
+      <a class="nav" data-nav="password" href="#password">Password</a>
+      <a class="nav" data-nav="history" href="#history">History &amp; Reports</a>
+      <a class="nav" data-nav="analytics" href="#analytics">Analytics</a>
+      <a class="nav" data-nav="awareness" href="#awareness">Awareness</a>
+    </nav>
+  </div>
+</header>
+<main class="mx-auto max-w-6xl p-4">
+<p id="db-warn" class="card mb-3 hidden text-yellow-400">IndexedDB is unavailable (private mode?). Scans will not be saved.</p>
+
+<section id="view-dashboard" class="view">
+  <h1 class="glow mb-4 text-2xl text-neon">Command Center</h1>
+  <div class="grid grid-cols-2 gap-3 md:grid-cols-5">
+    <div class="card"><p class="text-xs">TOTAL SCANS</p><p id="s-total" class="glow text-3xl text-neon">0</p></div>
+    <div class="card"><p class="text-xs">LOW</p><p id="s-low" class="text-3xl text-neon">0</p></div>
+    <div class="card"><p class="text-xs">MEDIUM</p><p id="s-med" class="text-3xl text-yellow-400">0</p></div>
+    <div class="card"><p class="text-xs">HIGH</p><p id="s-high" class="text-3xl text-red-500">0</p></div>
+    <div class="card col-span-2 md:col-span-1"><p class="text-xs">AVG RISK</p><p id="s-avg" class="text-3xl">0</p></div>
+  </div>
+  <div class="mt-4 grid gap-3 md:grid-cols-2">
+    <div class="card"><h2 class="mb-2 text-neon">Terminal</h2><pre id="term" class="min-h-[8rem] whitespace-pre-wrap text-sm"></pre></div>
+    <div class="card"><h2 class="mb-2 text-neon">Recent scans</h2><ul id="recent" class="text-sm"></ul></div>
+  </div>
+  <p class="mt-4 text-xs text-green-600">Heuristic risk scores are indicators, not verdicts. They cannot guarantee a website is safe or malicious. URLs are analyzed as text and never visited.</p>
+</section>
+
+<section id="view-scanner" class="view hidden">
+  <h1 class="glow mb-4 text-2xl text-neon">Phishing URL Scanner</h1>
+  <form id="scan-form" class="flex flex-col gap-2 sm:flex-row" novalidate>
+    <input id="scan-url" class="inp" autocomplete="off" spellcheck="false" maxlength="2048" placeholder="https://example.com/login" aria-label="URL to analyze">
+    <button class="btn">Analyze</button>
+  </form>
+  <p id="scan-err" class="mt-2 text-red-500" role="alert"></p>
+  <div id="result"></div>
+  <p class="mt-4 text-xs text-green-600">Analysis is static (URL structure, keywords, HTTPS, IP hosts, look-alike brands, TLDs, redirects). A low score does not prove a site is safe; a high score does not prove it is malicious.</p>
+</section>
+
+<section id="view-password" class="view hidden">
+  <h1 class="glow mb-4 text-2xl text-neon">Password Strength Analyzer</h1>
+  <input id="pw" type="password" class="inp" autocomplete="off" placeholder="Type a password to test" aria-label="Password">
+  <div class="my-3 h-3 rounded bg-zinc-800"><div id="pw-bar" class="h-3 rounded transition-all" style="width:0"></div></div>
+  <p id="pw-label" class="text-lg"></p>
+  <ul id="pw-tips" class="mt-2 list-inside list-disc"></ul>
+  <p class="mt-4 text-xs text-green-600">Evaluated locally in memory. Passwords are never stored or transmitted. Use unrelated test values, not your real passwords.</p>
+</section>
+
+<section id="view-history" class="view hidden">
+  <h1 class="glow mb-4 text-2xl text-neon">Scan History &amp; Reports</h1>
+  <div class="mb-3 flex flex-wrap gap-2">
+    <input id="h-q" class="inp !w-auto flex-1" placeholder="Search URLs" aria-label="Search">
+    <select id="h-l" class="inp !w-auto" aria-label="Filter"><option value="">All levels</option><option>Low</option><option>Medium</option><option>High</option></select>
+    <button id="h-all" class="btn">Full PDF report</button>
+    <button id="h-clear" class="btn">Clear all</button>
+  </div>
+  <div class="card overflow-x-auto"><table class="w-full text-left text-sm"><thead class="text-neon"><tr><th class="p-2">URL</th><th class="p-2">Risk</th><th class="p-2">Date</th><th class="p-2">Actions</th></tr></thead><tbody id="h-body"></tbody></table></div>
+</section>
+
+<section id="view-analytics" class="view hidden">
+  <h1 class="glow mb-4 text-2xl text-neon">Cybersecurity Analytics</h1>
+  <div class="grid gap-3 md:grid-cols-2">
+    <div class="card"><h2 class="mb-2 text-neon">Risk distribution</h2><canvas id="c-risk" class="h-56 w-full"></canvas></div>
+    <div class="card"><h2 class="mb-2 text-neon">Scans, last 7 days</h2><canvas id="c-trend" class="h-56 w-full"></canvas></div>
+    <div class="card md:col-span-2"><h2 class="mb-2 text-neon">Most common indicators</h2><canvas id="c-ind" class="h-56 w-full"></canvas></div>
+  </div>
+</section>
+
+<section id="view-awareness" class="view hidden">
+  <h1 class="glow mb-4 text-2xl text-neon">Awareness Center</h1>
+  <div class="grid gap-3 md:grid-cols-3">
+    <div class="card"><h2 class="text-neon">Spot phishing</h2><p class="mt-1 text-sm">Urgency, threats, unexpected attachments, mismatched sender domains, and generic greetings are red flags. Read domains right to left.</p></div>
+    <div class="card"><h2 class="text-neon">Protect accounts</h2><p class="mt-1 text-sm">Use a password manager, unique passphrases, and MFA (preferably authenticator apps or security keys) on email and banking.</p></div>
+    <div class="card"><h2 class="text-neon">If you clicked</h2><p class="mt-1 text-sm">Disconnect if malware is suspected, change passwords from a clean device, enable MFA, watch accounts, and report to your IT team or provider.</p></div>
+  </div>
+  <h2 class="glow mb-2 mt-6 text-xl text-neon">Knowledge Quiz</h2>
+  <div id="quiz" class="card"></div>
+</section>
+</main>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+export const QUIZ = [
+  { q: 'An email from "support@paypa1-secure.com" urges you to verify your account in 24 hours. What is the best action?', a: ['Click the link and log in quickly', 'Type the official site address yourself and check there', 'Reply asking if it is real', 'Forward it to colleagues'], c: 1, e: 'Urgency and look-alike domains (paypa1) are classic phishing signs. Go to the official site manually.' },
+  { q: 'Which URL is most likely the real Microsoft login?', a: ['microsoft.com.login-check.net', 'login.microsoftonline.com', 'microsoft-login.xyz', 'http://192.168.4.7/microsoft'], c: 1, e: "Read the domain right to left: the registered domain must be the brand's own." },
+  { q: 'Which password is strongest?', a: ['P@ssw0rd1', 'Summer2024!', 'correct-horse-lantern-bicycle-47', 'qwerty12345'], c: 2, e: 'Long random passphrases beat short "complex" patterns that attackers already guess.' },
+  { q: 'What does multi-factor authentication (MFA) mainly protect against?', a: ['Slow internet', 'Stolen passwords being enough to log in', 'Viruses on USB drives', 'Spam'], c: 1, e: 'A second factor stops attackers who only have your password.' },
+  { q: 'A shortened link (bit.ly/...) arrives in an unexpected SMS. You should:', a: ['Open it, shortened links are fine', 'Expand it with a link-preview tool or ignore it', 'Open on a different phone', 'Reply STOP'], c: 1, e: 'Shorteners hide destinations. Preview them or avoid them when unsolicited.' },
+  { q: 'You entered your password on a suspected phishing page. First step?', a: ['Do nothing', 'Change that password everywhere it is used and enable MFA', 'Restart the browser', 'Clear history'], c: 1, e: 'Change credentials immediately; reuse is what makes breaches spread. Then report it.' }
+];

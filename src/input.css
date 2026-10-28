@@ -1,0 +1,14 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+@layer components {
+  .nav { @apply rounded px-3 py-1 text-green-300 transition hover:bg-neon/10 hover:text-neon; }
+  .nav.active { @apply bg-neon/15 text-neon shadow-glow; }
+  .card { @apply rounded-lg border border-neon/30 bg-zinc-950 p-4 shadow-glow; }
+  .btn { @apply rounded border border-neon bg-neon/10 px-4 py-2 text-neon transition hover:bg-neon hover:text-black disabled:opacity-40; }
+  .inp { @apply w-full rounded border border-neon/40 bg-black px-3 py-2 text-green-100 outline-none focus:border-neon focus:shadow-glow; }
+  .glow { text-shadow: 0 0 8px #39ff14; }
+  .view { animation: fadein .35s ease; }
+}
+@keyframes fadein { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+body { background-image: repeating-linear-gradient(0deg, rgba(57,255,20,.03) 0 1px, transparent 1px 3px); }
